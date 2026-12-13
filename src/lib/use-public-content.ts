@@ -31,23 +31,30 @@ export function usePublicReviews(opts?: { featuredOnly?: boolean }) {
       .filter((r) => (opts?.featuredOnly ? r.featured : true)),
   );
   const [loading, setLoading] = useState(true);
+  /** true only when the list came from the live API (not the bundled demo seed). */
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     void withFallback(
-      fetchPublicReviews(opts?.featuredOnly ? { featured: "true" } : {}).then((list) =>
-        (list as Review[]).map((r) => ({
+      fetchPublicReviews(opts?.featuredOnly ? { featured: "true" } : {}).then((list) => ({
+        live: true,
+        list: (list as Review[]).map((r) => ({
           ...r,
           type: (r.type as string) === "audio" ? "image" : r.type,
           avatar: sanitizeProfileImage(r.avatar),
         })),
-      ),
-      seedReviews
-        .map((r) => ({ ...r, avatar: sanitizeProfileImage(r.avatar) }))
-        .filter((r) => (opts?.featuredOnly ? r.featured : true)),
-    ).then((list) => {
+      })),
+      {
+        live: false,
+        list: seedReviews
+          .map((r) => ({ ...r, avatar: sanitizeProfileImage(r.avatar) }))
+          .filter((r) => (opts?.featuredOnly ? r.featured : true)),
+      },
+    ).then(({ live: isLive, list }) => {
       if (!cancelled) {
         setItems(list);
+        setLive(isLive);
         setLoading(false);
       }
     });
@@ -56,7 +63,7 @@ export function usePublicReviews(opts?: { featuredOnly?: boolean }) {
     };
   }, [opts?.featuredOnly]);
 
-  return { items, loading };
+  return { items, loading, live };
 }
 
 export function usePublicGallery() {

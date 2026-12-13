@@ -2,6 +2,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Image as ImageIcon, Play, Quote, Star, Type, Video } from "lucide-react";
 
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { AdaptiveVideo } from "@/components/ui/adaptive-video";
 import { Marquee } from "@/components/ui/marquee";
 import {
   Dialog,
@@ -64,7 +67,10 @@ function ReviewCard({
           {review.thumbnailUrl || isRealProfileImage(review.avatar) ? (
             <img
               src={review.thumbnailUrl || review.avatar}
-              alt=""
+              alt={`Video testimonial from ${review.name}, ${review.role}`}
+              width={320}
+              height={128}
+              loading="lazy"
               className="h-32 w-full object-cover opacity-90"
             />
           ) : (
@@ -82,7 +88,10 @@ function ReviewCard({
         <div className="relative mb-3 overflow-hidden rounded-[12px] border border-border bg-muted">
           <img
             src={review.mediaUrl}
-            alt=""
+            alt={`Screenshot of ${review.name}'s review of SyncReach`}
+            width={320}
+            height={128}
+            loading="lazy"
             className="h-32 w-full object-cover transition duration-500 group-hover:scale-[1.03]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
@@ -118,7 +127,14 @@ function ReviewDetailDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg gap-0 overflow-hidden p-0 sm:rounded-[12px]">
+      <DialogContent
+        className={cn(
+          "gap-0 overflow-hidden p-0 sm:rounded-[12px]",
+          review.type === "video" && review.mediaUrl
+            ? "w-max min-w-[min(32rem,95vw)] max-w-[95vw] sm:max-w-[95vw]"
+            : "max-w-lg",
+        )}
+      >
         <div className="border-b border-border bg-card/50 px-6 py-5">
           <DialogHeader className="space-y-3 text-left">
             <div className="flex items-center justify-between gap-3">
@@ -143,14 +159,18 @@ function ReviewDetailDialog({
 
         <div className="space-y-4 px-6 py-5">
           {review.type === "video" && review.mediaUrl && (
-            <video
-              key={review.id}
-              controls
-              playsInline
-              poster={review.thumbnailUrl}
-              className="aspect-video w-full rounded-xl border border-border bg-black object-cover"
-              src={review.mediaUrl}
-            />
+            <div className="flex justify-center">
+              <AdaptiveVideo
+                key={review.id}
+                controls
+                playsInline
+                poster={review.thumbnailUrl}
+                title={`Video testimonial from ${review.name}`}
+                aria-label={`Video testimonial from ${review.name}, ${review.role}`}
+                className="rounded-xl border border-border"
+                src={review.mediaUrl}
+              />
+            </div>
           )}
 
           {review.type === "image" && review.mediaUrl && (
@@ -158,8 +178,11 @@ function ReviewDetailDialog({
               <img
                 key={review.id}
                 src={review.mediaUrl}
-                alt={`${review.name} review`}
-                className="max-h-72 w-full object-cover"
+                alt={`Screenshot of ${review.name}'s review of SyncReach`}
+                width={800}
+                height={450}
+                loading="lazy"
+                className="h-auto max-h-72 w-full object-cover"
               />
             </div>
           )}
@@ -168,6 +191,39 @@ function ReviewDetailDialog({
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/**
+ * Review + AggregateRating structured data. Rendered ONLY when reviews come from the live API
+ * (never from the bundled demo seed) and carry real 1–5 ratings.
+ */
+function ReviewsSchema({ reviews }: { reviews: Review[] }) {
+  const rated = reviews.filter((r) => r.body && r.rating >= 1 && r.rating <= 5);
+  if (rated.length === 0) return null;
+  const average = rated.reduce((sum, r) => sum + r.rating, 0) / rated.length;
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: Number(average.toFixed(1)),
+          reviewCount: rated.length,
+          bestRating: 5,
+          worstRating: 1,
+        },
+        review: rated.map((r) => ({
+          "@type": "Review",
+          author: { "@type": "Person", name: r.name },
+          reviewBody: r.body,
+          reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+        })),
+      }}
+    />
   );
 }
 
@@ -186,7 +242,7 @@ function columnReviews(reviews: Review[], colIndex: number, colCount: number, mi
 }
 
 export function TestimonialsMarquee() {
-  const { items: featured } = usePublicReviews({ featuredOnly: true });
+  const { items: featured, live } = usePublicReviews({ featuredOnly: true });
   const [selected, setSelected] = useState<Review | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -202,6 +258,7 @@ export function TestimonialsMarquee() {
 
   return (
     <section id="reviews" className="section-y overflow-hidden">
+      {live ? <ReviewsSchema reviews={featured} /> : null}
       <div className="container-page">
         <SectionHeader
           align="center"

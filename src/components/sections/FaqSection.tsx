@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Headphones, Minus, Plus, ShieldCheck, Zap } from "lucide-react";
 
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { usePublicFaq } from "@/lib/use-public-content";
 
@@ -14,6 +15,19 @@ export function FaqSection() {
 
   return (
     <section id="faq" className="section-y bg-[oklch(0.985_0.008_250)]">
+      {items.length > 0 ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: items.map((it) => ({
+              "@type": "Question",
+              name: it.question,
+              acceptedAnswer: { "@type": "Answer", text: it.answer },
+            })),
+          }}
+        />
+      ) : null}
       <div className="container-page">
         <SectionHeader
           align="center"

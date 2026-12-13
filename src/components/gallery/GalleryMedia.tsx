@@ -1,5 +1,6 @@
 ﻿import { Image as ImageIcon, Play, Video } from "lucide-react";
 
+import { AdaptiveVideo } from "@/components/ui/adaptive-video";
 import {
   Dialog,
   DialogContent,
@@ -34,7 +35,9 @@ export function GalleryTile({
     >
       <img
         src={cover}
-        alt={item.title}
+        alt={item.type === "video" ? `${item.title} (video thumbnail)` : item.title}
+        width={640}
+        height={480}
         className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
         loading="lazy"
       />
@@ -72,29 +75,32 @@ export function GalleryLightbox({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl gap-0 overflow-hidden border-border p-0 sm:rounded-[12px]">
+      <DialogContent className="w-max max-w-[95vw] gap-0 overflow-hidden border-border p-0 sm:max-w-[95vw] sm:rounded-[12px]">
         <div className="border-b border-border px-5 py-4 md:px-6">
           <DialogHeader className="text-left">
             <DialogTitle className="text-lg">{item.title}</DialogTitle>
             <DialogDescription>{item.caption}</DialogDescription>
           </DialogHeader>
         </div>
-        <div className="bg-muted/40 p-3 md:p-4">
+        <div className="flex justify-center bg-muted/40 p-3 md:p-4">
           {item.type === "video" ? (
-            <video
+            <AdaptiveVideo
               key={item.id}
               controls
               autoPlay
               playsInline
               poster={item.thumbnailUrl}
-              className="aspect-video w-full rounded-[12px] border border-border bg-black object-cover"
+              title={item.title}
+              aria-label={`${item.title}: ${item.caption}`}
+              className="rounded-[12px] border border-border"
               src={item.src}
             />
           ) : (
             <img
               src={item.src}
-              alt={item.title}
-              className="max-h-[70vh] w-full rounded-[12px] border border-border bg-background object-contain"
+              alt={item.caption ? `${item.title}: ${item.caption}` : item.title}
+              loading="lazy"
+              className="max-h-[70vh] w-auto max-w-[min(90vw,1000px)] rounded-[12px] border border-border bg-background object-contain"
             />
           )}
         </div>

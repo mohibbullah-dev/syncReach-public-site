@@ -23,26 +23,30 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { CustomPricingCard } from "@/components/pricing/CustomPricingCard";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageHead } from "@/lib/seo";
 import { submitContactMessage } from "@/lib/api";
 import { isCustomPricingPlan, QUOTE_STORAGE_KEY } from "@/lib/pricing-quote";
 import { usePublicHero, usePublicPricing, usePublicTeam } from "@/lib/use-public-content";
 
 export const Route = createFileRoute("/")({
+  head: () => pageHead({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, path: "/" }),
   component: LandingPage,
 });
 
 function LandingPage() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <Hero />
-      <FeaturesBento />
-      <HowItWorks />
-      <TestimonialsMarquee />
-      <GallerySection />
-      <Pricing />
-      <Team />
-      <Contact />
-      <FaqSection />
+      <main>
+        <Hero />
+        <FeaturesBento />
+        <HowItWorks />
+        <TestimonialsMarquee />
+        <GallerySection />
+        <Pricing />
+        <Team />
+        <Contact />
+        <FaqSection />
+      </main>
       <SiteFooter />
     </div>
   );
@@ -250,7 +254,10 @@ function Team() {
                 {m.img ? (
                   <img
                     src={m.img}
-                    alt={m.name}
+                    alt={`${m.name}, ${m.role} at SyncReach`}
+                    width={160}
+                    height={160}
+                    loading="lazy"
                     className="relative h-40 w-40 rounded-full border-2 border-brand/40 object-cover"
                   />
                 ) : (

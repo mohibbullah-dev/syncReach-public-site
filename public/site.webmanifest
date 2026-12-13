@@ -1,0 +1,13 @@
+{
+  "name": "SyncReach",
+  "short_name": "SyncReach",
+  "description": "B2B cold email and LinkedIn outreach agency that builds qualified sales pipelines.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0061FF",
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

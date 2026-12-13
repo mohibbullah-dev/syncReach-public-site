@@ -5,10 +5,18 @@ import { ArrowLeft } from "lucide-react";
 import { GalleryLightbox, GalleryTile } from "@/components/gallery/GalleryMedia";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { type GalleryItem, type GalleryMediaType } from "@/data/gallery";
+import { pageHead } from "@/lib/seo";
 import { usePublicGallery } from "@/lib/use-public-content";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/gallery")({
+  head: () =>
+    pageHead({
+      title: "Performance Gallery | SyncReach Campaign Results",
+      description:
+        "Browse recent SyncReach campaign performance, photos and videos from real B2B outbound systems built on data and driven by results.",
+      path: "/gallery",
+    }),
   component: GalleryPage,
 });
 
@@ -40,7 +48,7 @@ function GalleryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-background text-foreground">
       <div className="section-y-page relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,oklch(0.75_0.15_245_/_0.18),transparent_50%)]" />
 
@@ -132,6 +140,6 @@ function GalleryPage() {
       </div>
 
       <GalleryLightbox item={selected} open={open} onOpenChange={setOpen} />
-    </div>
+    </main>
   );
 }

@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft, Image as ImageIcon, Play, Quote, Star, Type, Video } from "lucide-react";
 
+import { AdaptiveVideo } from "@/components/ui/adaptive-video";
 import {
   Dialog,
   DialogContent,
@@ -13,10 +14,18 @@ import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { type Review, type ReviewType } from "@/data/reviews";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { isRealProfileImage } from "@/lib/profile-image";
+import { pageHead } from "@/lib/seo";
 import { usePublicReviews } from "@/lib/use-public-content";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/reviews")({
+  head: () =>
+    pageHead({
+      title: "Client Reviews | SyncReach B2B Outbound Testimonials",
+      description:
+        "Read text, image and video testimonials from founders and sales teams growing their pipeline with SyncReach cold email and LinkedIn outreach.",
+      path: "/reviews",
+    }),
   component: ReviewsPage,
 });
 
@@ -45,7 +54,7 @@ function ReviewsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-background text-foreground">
       <div className="container-page section-y-page">
         <Link
           to="/"
@@ -109,7 +118,10 @@ function ReviewsPage() {
                   {review.thumbnailUrl || isRealProfileImage(review.avatar) ? (
                     <img
                       src={review.thumbnailUrl || review.avatar}
-                      alt=""
+                      alt={`Video testimonial from ${review.name}, ${review.role}`}
+                      width={400}
+                      height={144}
+                      loading="lazy"
                       className="h-36 w-full object-cover"
                     />
                   ) : (
@@ -127,7 +139,10 @@ function ReviewsPage() {
                 <div className="relative mb-4 overflow-hidden rounded-[12px] border border-border bg-muted">
                   <img
                     src={review.mediaUrl}
-                    alt=""
+                    alt={`Screenshot of ${review.name}'s review of SyncReach`}
+                    width={400}
+                    height={144}
+                    loading="lazy"
                     className="h-36 w-full object-cover"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
@@ -148,7 +163,14 @@ function ReviewsPage() {
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-lg gap-0 overflow-hidden p-0 sm:rounded-[12px]">
+        <DialogContent
+          className={cn(
+            "gap-0 overflow-hidden p-0 sm:rounded-[12px]",
+            selected?.type === "video" && selected.mediaUrl
+              ? "w-max min-w-[min(32rem,95vw)] max-w-[95vw] sm:max-w-[95vw]"
+              : "max-w-lg",
+          )}
+        >
           {selected && (
             <>
               <div className="border-b border-border px-6 py-5">
@@ -171,22 +193,29 @@ function ReviewsPage() {
               </div>
               <div className="space-y-4 px-6 py-5">
                 {selected.type === "video" && selected.mediaUrl && (
-                  <video
-                    key={selected.id}
-                    controls
-                    playsInline
-                    poster={selected.thumbnailUrl}
-                    className="aspect-video w-full rounded-xl border border-border bg-black"
-                    src={selected.mediaUrl}
-                  />
+                  <div className="flex justify-center">
+                    <AdaptiveVideo
+                      key={selected.id}
+                      controls
+                      playsInline
+                      poster={selected.thumbnailUrl}
+                      title={`Video testimonial from ${selected.name}`}
+                      aria-label={`Video testimonial from ${selected.name}, ${selected.role}`}
+                      className="rounded-xl border border-border"
+                      src={selected.mediaUrl}
+                    />
+                  </div>
                 )}
                 {selected.type === "image" && selected.mediaUrl && (
                   <div className="overflow-hidden rounded-[12px] border border-border">
                     <img
                       key={selected.id}
                       src={selected.mediaUrl}
-                      alt={`${selected.name} review`}
-                      className="max-h-80 w-full object-cover"
+                      alt={`Screenshot of ${selected.name}'s review of SyncReach`}
+                      width={800}
+                      height={450}
+                      loading="lazy"
+                      className="h-auto max-h-80 w-full object-cover"
                     />
                   </div>
                 )}
@@ -196,6 +225,6 @@ function ReviewsPage() {
           )}
         </DialogContent>
       </Dialog>
-    </div>
+    </main>
   );
 }

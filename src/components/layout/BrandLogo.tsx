@@ -21,8 +21,9 @@ export function BrandLogo({
     <>
       <img
         src={markUrl}
-        alt=""
-        aria-hidden
+        alt="SyncReach logo"
+        width={40}
+        height={40}
         className={cn(
           "h-9 w-9 shrink-0 object-contain object-center sm:h-10 sm:w-10",
           markClassName,
@@ -38,7 +39,6 @@ export function BrandLogo({
         <span className="text-[#0a1628]">Sync</span>
         <span className="text-brand-glow">Reach</span>
       </span>
-      <span className="sr-only">SyncReach</span>
     </>
   );
 

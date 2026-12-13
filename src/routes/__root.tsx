@@ -13,6 +13,16 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNavbar } from "@/components/layout/SiteNavbar";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  jsonLdScript,
+  organizationSchema,
+  websiteSchema,
+} from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -80,32 +90,39 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SyncReach: Cold Outreach That Books Meetings" },
+      { title: DEFAULT_TITLE },
+      { name: "description", content: DEFAULT_DESCRIPTION },
       {
-        name: "description",
+        name: "keywords",
         content:
-          "SyncReach is the cold email and outreach platform that finds leads, warms your inbox, and books qualified meetings, 24/7.",
+          "cold email, B2B lead generation, LinkedIn outreach, appointment setting, outbound sales, email deliverability, SyncReach",
       },
       { name: "author", content: "SyncReach" },
-      { property: "og:title", content: "SyncReach: Cold Outreach That Books Meetings" },
-      {
-        property: "og:description",
-        content:
-          "SyncReach is the cold email and outreach platform that finds leads, warms your inbox, and books qualified meetings, 24/7.",
-      },
+      { name: "theme-color", content: "#0061FF" },
+      { name: "robots", content: "index,follow" },
+      { property: "og:site_name", content: SITE_NAME },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:title", content: DEFAULT_TITLE },
+      { property: "og:description", content: DEFAULT_DESCRIPTION },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "SyncReach: B2B cold email and LinkedIn outreach agency" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@SyncReach" },
-      { name: "twitter:title", content: "SyncReach: Cold Outreach That Books Meetings" },
-      {
-        name: "twitter:description",
-        content:
-          "SyncReach is the cold email and outreach platform that finds leads, warms your inbox, and books qualified meetings, 24/7.",
-      },
+      { name: "twitter:title", content: DEFAULT_TITLE },
+      { name: "twitter:description", content: DEFAULT_DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -113,6 +130,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
       },
     ],
+    scripts: [jsonLdScript(organizationSchema), jsonLdScript(websiteSchema)],
   }),
   shellComponent: RootShell,
   component: RootComponent,

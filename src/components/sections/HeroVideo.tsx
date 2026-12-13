@@ -47,7 +47,9 @@ function HeroFallback({ className }: { className?: string }) {
   return (
     <div className={cn(shellClass, className)}>
       <video
-        className="aspect-[16/10] w-full bg-slate-900 object-cover object-center sm:aspect-[16/11]"
+        className="aspect-[16/10] w-full bg-slate-900 object-contain object-center sm:aspect-[16/11]"
+        title="SyncReach introduction video"
+        aria-label="SyncReach introduction video"
         poster={heroThumbUrl}
         src={FALLBACK_VIDEO_SRC}
         playsInline
@@ -64,8 +66,11 @@ function HeroSingleSlide({ slide, className }: { slide: HeroSlide; className?: s
       {slide.type === "image" ? (
         <img
           src={slide.mediaUrl || heroThumbUrl}
-          alt=""
-          className="aspect-[16/10] w-full bg-slate-900 object-cover object-center sm:aspect-[16/11]"
+          alt="SyncReach B2B outbound lead generation showcase"
+          width={1280}
+          height={800}
+          fetchPriority="high"
+          className="aspect-[16/10] h-auto w-full bg-slate-900 object-cover object-center sm:aspect-[16/11]"
         />
       ) : (
         <HeroVideoSlide slide={slide} active />
@@ -135,8 +140,11 @@ function HeroSlidesCarousel({
               {slide.type === "image" ? (
                 <img
                   src={slide.mediaUrl || heroThumbUrl}
-                  alt=""
-                  className="aspect-[16/10] w-full bg-slate-900 object-cover object-center sm:aspect-[16/11]"
+                  alt={`SyncReach showcase slide ${index + 1}`}
+                  width={1280}
+                  height={800}
+                  loading={index === 0 ? undefined : "lazy"}
+                  className="aspect-[16/10] h-auto w-full bg-slate-900 object-cover object-center sm:aspect-[16/11]"
                 />
               ) : (
                 <HeroVideoSlide slide={slide} active={current === index} />
@@ -216,7 +224,9 @@ function HeroVideoSlide({ slide, active }: { slide: HeroSlide; active: boolean }
     <div className="relative">
       <video
         ref={videoRef}
-        className="aspect-[16/10] w-full bg-slate-900 object-cover object-center sm:aspect-[16/11]"
+        className="aspect-[16/10] w-full bg-slate-900 object-contain object-center sm:aspect-[16/11]"
+        title="SyncReach introduction video"
+        aria-label="SyncReach introduction video"
         poster={poster}
         src={videoSrc}
         playsInline
@@ -234,7 +244,13 @@ function HeroVideoSlide({ slide, active }: { slide: HeroSlide; active: boolean }
           aria-label="Play video"
           className="group absolute inset-0 flex items-center justify-center"
         >
-          <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img
+            src={poster}
+            alt="SyncReach video poster"
+            width={1280}
+            height={800}
+            className="absolute inset-0 h-full w-full object-contain bg-slate-900"
+          />
           <span className="absolute inset-0 bg-slate-950/20 transition group-hover:bg-slate-950/30" />
           <span className="relative z-10 flex h-14 w-14 items-center justify-center sm:h-[4.5rem] sm:w-[4.5rem] md:h-20 md:w-20">
             <span className="absolute inset-0 rounded-full bg-brand/30 animate-hero-play-ring" aria-hidden />

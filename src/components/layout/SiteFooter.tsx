@@ -1,20 +1,7 @@
-﻿import {
-  ChevronRight,
-  Facebook,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Twitter,
-} from "lucide-react";
+﻿import { ChevronRight, Facebook, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
 
 import { BrandLogo } from "@/components/layout/BrandLogo";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const companyLinks = [
   { href: "/#features", label: "Features", tip: "See product capabilities" },
@@ -27,8 +14,18 @@ const companyLinks = [
 ] as const;
 
 const socials = [
-  { icon: Facebook, href: "https://www.facebook.com/SyncReachai", label: "Facebook", tip: "Follow us on Facebook" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/emailmarketerr/", label: "LinkedIn", tip: "Connect on LinkedIn" },
+  {
+    icon: Facebook,
+    href: "https://www.facebook.com/SyncReachai",
+    label: "Facebook",
+    tip: "Follow us on Facebook",
+  },
+  {
+    icon: Linkedin,
+    href: "https://www.linkedin.com/in/emailmarketerr/",
+    label: "LinkedIn",
+    tip: "Connect on LinkedIn",
+  },
   { icon: Twitter, href: "https://x.com/ismail3dartist", label: "X", tip: "Follow us on X" },
 ] as const;
 
@@ -71,7 +68,7 @@ function TipLink({
 
 export function SiteFooter() {
   // const year = new Date().getFullYear();
-const year = 2024
+  const year = 2024;
   return (
     <TooltipProvider delayDuration={200}>
       <footer className="relative overflow-hidden bg-[oklch(0.985_0.008_250)] pt-10 pb-6 md:pt-12 md:pb-8">
@@ -85,8 +82,8 @@ const year = 2024
               <div className="md:col-span-5">
                 <BrandLogo />
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                  Sync today, reach tomorrow. Funnel-driven cold email that turns cold inboxes into a
-                  predictable revenue channel.
+                  Sync today, reach tomorrow. Funnel-driven cold email that turns cold inboxes into
+                  a predictable revenue channel.
                 </p>
                 <div className="mt-5 flex items-center gap-2.5">
                   {socials.map((s) => (
@@ -172,11 +169,7 @@ const year = 2024
               {legalLinks.map((link, i) => (
                 <span key={link.label} className="inline-flex items-center gap-3">
                   {i > 0 && <span className="text-border">|</span>}
-                  <TipLink
-                    href={link.href}
-                    tip={link.tip}
-                    className="transition hover:text-brand"
-                  >
+                  <TipLink href={link.href} tip={link.tip} className="transition hover:text-brand">
                     {link.label}
                   </TipLink>
                 </span>
